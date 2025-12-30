@@ -1,0 +1,155 @@
+<div class="p-6 bg-base-200 min-h-screen pt-20" dir="rtl">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-3xl font-bold mb-6">לוח ניהול ראשי</h1>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="stats shadow bg-base-100">
+                <div class="stat">
+                    <div class="stat-title">סה"כ משתמשים</div>
+                    <div class="stat-value text-primary">{{ stats.totalUsers }}</div>
+                    <div class="stat-desc">רשומים במערכת</div>
+                </div>
+            </div>
+            <div class="stats shadow bg-base-100">
+                <div class="stat">
+                    <div class="stat-title">סה"כ בקשות</div>
+                    <div class="stat-value text-secondary">{{ stats.totalRequests }}</div>
+                    <div class="stat-desc">נוצרו ע"י שוכרים</div>
+                </div>
+            </div>
+            <div class="stats shadow bg-base-100">
+                <div class="stat">
+                    <div class="stat-title">שמירות</div>
+                    <div class="stat-value text-accent">{{ stats.totalSaved }}</div>
+                    <div class="stat-desc">פניות שנשמרו ע"י משכירים</div>
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="errorMessage" class="alert alert-error mb-4">
+            <span>{{ errorMessage }}</span>
+        </div>
+
+        <!-- Users Table -->
+        <div class="card bg-base-100 shadow-xl mb-8">
+            <div class="card-body">
+                <h2 class="card-title mb-4">משתמשים במערכת</h2>
+                <div class="overflow-x-auto">
+                    <table class="table table-zebra w-full">
+                        <thead>
+                            <tr>
+                                <th (click)="sort('id', 'users')" class="cursor-pointer hover:bg-base-200">ID {{
+                                    getSortIcon('id') }}</th>
+                                <th (click)="sort('firstName', 'users')" class="cursor-pointer hover:bg-base-200">שם מלא
+                                    {{ getSortIcon('firstName') }}</th>
+                                <th (click)="sort('email', 'users')" class="cursor-pointer hover:bg-base-200">אימייל {{
+                                    getSortIcon('email') }}</th>
+                                <th (click)="sort('role', 'users')" class="cursor-pointer hover:bg-base-200">תפקיד {{
+                                    getSortIcon('role') }}</th>
+                                <th>פעולות</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let u of users | slice:0:(showAllUsers ? undefined : 5)">
+                                <td>{{ u.id }}</td>
+                                <td>{{ u.firstName }} {{ u.lastName }}</td>
+                                <td>{{ u.email }}</td>
+                                <td>
+                                    <span class="badge" [ngClass]="u.role === 1 ? 'badge-accent' : 'badge-secondary'">
+                                        {{ u.role === 1 ? 'בעל דירה' : 'שוכר' }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-xs btn-error" (click)="deleteUser(u.id)">מחק</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center mt-4" *ngIf="users.length > 5">
+                    <button class="btn btn-sm btn-ghost" (click)="toggleView('users')">
+                        {{ showAllUsers ? 'הצג פחות' : 'הצג את כל ה-' + users.length }}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Requests Table -->
+        <div class="card bg-base-100 shadow-xl mb-8">
+            <div class="card-body">
+                <h2 class="card-title mb-4">כל הפניות (Requests)</h2>
+                <div class="overflow-x-auto">
+                    <table class="table table-zebra w-full">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>תאריך</th>
+                                <th>שם הדייר</th>
+                                <th>שכ"ד</th>
+                                <th>ערים</th>
+                                <th>ציון</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let req of requests">
+                                <td>{{ req.id }}</td>
+                                <td>{{ req.createdAt | date:'shortDate' }}</td>
+                                <td>{{ req.tenantName }}</td>
+                                <td>{{ req.desiredRent | currency:'ILS' }}</td>
+                                <td>{{ req.cities?.join(', ') }}</td>
+                                <td>
+                                    <div class="badge badge-lg" [class.badge-success]="req.finalScore >= 80"
+                                        [class.badge-warning]="req.finalScore >= 50 && req.finalScore < 80"
+                                        [class.badge-error]="req.finalScore < 50">
+                                        {{ req.finalScore }}
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Saved Requests Table -->
+        <div class="card bg-base-100 shadow-xl">
+            <div class="card-body">
+                <h2 class="card-title mb-4">שמירות שבוצעו (Saved Requests)</h2>
+                <div class="overflow-x-auto">
+                    <table class="table table-zebra w-full">
+                        <thead>
+                            <tr>
+                                <th (click)="sort('id', 'saved')" class="cursor-pointer hover:bg-base-200">ID {{
+                                    getSortIcon('id') }}</th>
+                                <th (click)="sort('savedAt', 'saved')" class="cursor-pointer hover:bg-base-200">תאריך
+                                    שמירה {{ getSortIcon('savedAt') }}</th>
+                                <th (click)="sort('landlordName', 'saved')" class="cursor-pointer hover:bg-base-200">שם
+                                    המשכיר (שמר) {{ getSortIcon('landlordName') }}</th>
+                                <th (click)="sort('requestId', 'saved')" class="cursor-pointer hover:bg-base-200">מזהה
+                                    פניה {{ getSortIcon('requestId') }}</th>
+                                <th (click)="sort('requestScore', 'saved')" class="cursor-pointer hover:bg-base-200">
+                                    ציון פניה {{ getSortIcon('requestScore') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let s of savedRequests | slice:0:(showAllSaved ? undefined : 5)">
+                                <td>{{ s.id }}</td>
+                                <td>{{ s.savedAt | date:'short' }}</td>
+                                <td>{{ s.landlordName }}</td>
+                                <td>#{{ s.requestId }}</td>
+                                <td>{{ s.requestScore }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center mt-4" *ngIf="savedRequests.length > 5">
+                    <button class="btn btn-sm btn-ghost" (click)="toggleView('saved')">
+                        {{ showAllSaved ? 'הצג פחות' : 'הצג את כל ה-' + savedRequests.length }}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

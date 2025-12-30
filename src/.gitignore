@@ -1,0 +1,20 @@
+
+## .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.db
+*.lock.json
+
+## Angular
+node_modules/
+dist/
+.angular/
+.editorconfig
+.cache
+
+## OS
+.DS_Store
+Thumbs.db

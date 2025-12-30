@@ -1,0 +1,97 @@
+<div class="min-h-screen flex bg-white" dir="rtl">
+    <!-- Image Section (Right Side in RTL) -->
+    <div class="hidden lg:block lg:w-1/2 relative">
+        <img class="absolute inset-0 h-full w-full object-cover"
+            src="https://images.unsplash.com/photo-1460317442991-00aaced957eb?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1740&q=80"
+            alt="Living room">
+        <div class="absolute inset-0 bg-primary/20 mix-blend-multiply"></div>
+        <div class="absolute bottom-0 right-0 p-12 text-white">
+            <h2 class="text-4xl font-bold mb-4">מצא את הבית הבא שלך</h2>
+            <p class="text-lg opacity-90">הצטרף לאלפי שוכרים ובעלי דירות שכבר נהנים משקט נפשי.</p>
+        </div>
+    </div>
+
+    <!-- Form Section -->
+    <div class="flex-1 flex items-center justify-center p-8 sm:p-12 lg:w-1/2">
+        <div class="w-full max-w-md space-y-8">
+            <div class="text-center lg:text-right">
+                <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">
+                    הרשמה למערכת
+                </h2>
+                <p class="mt-2 text-sm text-gray-600">
+                    כבר יש לך חשבון?
+                    <a routerLink="/login" class="font-medium text-primary hover:text-primary-focus transition-colors">
+                        התחבר כאן
+                    </a>
+                </p>
+            </div>
+
+            <!-- Error Alert -->
+            <div *ngIf="errorMessage"
+                class="animate-fade-in-up alert alert-error shadow-sm rounded-lg border-s-4 border-error bg-error/10 text-error-content">
+                <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <div class="flex flex-col items-start w-full">
+                    <span class="font-bold text-sm">שגיאת הרשמה</span>
+                    <span class="text-xs opacity-90 block mt-1">{{errorMessage}}</span>
+                </div>
+            </div>
+
+            <form class="mt-8 space-y-6" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-control">
+                        <label class="label text-sm font-medium text-gray-700">שם פרטי</label>
+                        <input type="text" formControlName="firstName"
+                            class="input input-bordered w-full focus:input-primary transition-all"
+                            placeholder="ישראל" />
+                    </div>
+                    <div class="form-control">
+                        <label class="label text-sm font-medium text-gray-700">שם משפחה</label>
+                        <input type="text" formControlName="lastName"
+                            class="input input-bordered w-full focus:input-primary transition-all"
+                            placeholder="ישראלי" />
+                    </div>
+                </div>
+
+                <div class="form-control">
+                    <label class="label text-sm font-medium text-gray-700">כתובת אימייל</label>
+                    <input type="email" name="email" formControlName="email"
+                        class="input input-bordered w-full focus:input-primary transition-all text-left placeholder:text-right"
+                        dir="ltr" placeholder="name@example.com" autocomplete="email" />
+                </div>
+
+                <div class="form-control">
+                    <label class="label text-sm font-medium text-gray-700">טלפון נייד</label>
+                    <input type="tel" name="phone" formControlName="phone"
+                        class="input input-bordered w-full focus:input-primary transition-all text-left placeholder:text-right"
+                        dir="ltr" placeholder="050-1234567" autocomplete="tel" />
+                </div>
+
+                <div class="form-control">
+                    <label class="label text-sm font-medium text-gray-700">סיסמה</label>
+                    <input type="password" name="password" formControlName="password"
+                        class="input input-bordered w-full focus:input-primary transition-all text-left placeholder:text-right"
+                        dir="ltr" placeholder="******" autocomplete="new-password" />
+                    <label class="label">
+                        <span class="label-text-alt text-gray-500">לפחות 6 תווים</span>
+                    </label>
+                </div>
+
+                <button type="submit" [disabled]="!registerForm.valid"
+                    class="btn btn-primary btn-block text-white normal-case text-lg shadow-lg hover:shadow-primary/50 transition-all font-medium h-12 bg-blue-600 hover:bg-blue-700 border-none">
+                    צור חשבון
+                </button>
+            </form>
+
+            <p class="text-center text-xs text-gray-500 mt-4">
+                בלחיצה על הרשמה אתה מסכים
+                <a href="#" class="underline hover:text-gray-900">לתנאי השימוש</a>
+                ו<a href="#" class="underline hover:text-gray-900">מדיניות הפרטיות</a> שלנו.
+            </p>
+        </div>
+    </div>
+</div>

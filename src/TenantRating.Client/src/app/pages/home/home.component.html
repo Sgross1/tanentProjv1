@@ -1,0 +1,110 @@
+<div class="min-h-screen bg-base-200"
+    style="background-image: url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center; background-attachment: fixed;">
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-br from-base-100/90 via-base-100/70 to-transparent"></div>
+
+    <div class="relative w-full min-h-screen flex items-center justify-center pt-20 px-4">
+        <div class="max-w-5xl w-full grid md:grid-cols-2 gap-12 items-center">
+
+            <!-- Hero Text -->
+            <div class="animate-fade-in-up">
+                <h1 class="text-6xl font-black mb-6 leading-tight">
+                    הדרך הבטוחה <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-l from-primary to-accent">לבית הבא
+                        שלך</span>
+                </h1>
+                <p class="text-xl mb-8 leading-relaxed opacity-80 font-medium max-w-lg">
+                    TenantRating מחברת בין שוכרים לבעלי דירות באמצעות דירוג אמינות פיננסי חכם ומאומת. השכרת דירה מעולם
+                    לא הייתה בטוחה יותר.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button (click)="onTenantClick()"
+                        class="btn btn-primary btn-lg shadow-xl hover:shadow-primary/50 border-none hover:scale-105 transition-all text-white">
+                        אני שוכר
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+                        </svg>
+                    </button>
+                    <a routerLink="/search"
+                        class="btn btn-neutral btn-outline btn-lg hover:btn-neutral hover:scale-105 transition-all backdrop-blur-sm">
+                        אני בעל דירה
+                    </a>
+                </div>
+
+                <div class="mt-10 flex gap-6 opacity-70 text-sm font-medium">
+                    <div class="flex items-center gap-2"><span class="text-success text-xl">✓</span> מאומת ע"י בינה
+                        מלאכותית</div>
+                    <div class="flex items-center gap-2"><span class="text-success text-xl">✓</span> דיסקרטיות מובטחת
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Card / Illustration -->
+            <div class="hidden md:block">
+                <div class="bg-opacity-70 backdrop-blur-lg bg-base-100 border border-white/20 shadow-xl p-8 rounded-3xl animate-fade-in-up"
+                    style="animation-delay: 0.2s;">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <p class="text-sm opacity-60">ציון אמינות</p>
+                            <p class="text-2xl font-bold">מצוין (94)</p>
+                        </div>
+                        <div class="radial-progress text-success bg-base-200 border-4 border-base-200"
+                            style="--value:94; --size:4rem;">94%</div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-3 bg-base-100/50 rounded-xl">
+                            <div
+                                class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+                                💰</div>
+                            <div>
+                                <p class="font-bold">הכנסה יציבה</p>
+                                <p class="text-xs opacity-70">אומת ע"י 3 תלושי שכר</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-3 bg-base-100/50 rounded-xl">
+                            <div
+                                class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center text-secondary">
+                                📉</div>
+                            <div>
+                                <p class="font-bold">יחס שכר דירה</p>
+                                <p class="text-xs opacity-70">מתחת ל-30% מההכנסה</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-base-content/10">
+                        <button class="btn btn-block btn-primary btn-outline">בדוק את הציון שלי בחינם</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Auth Modal Overlay -->
+    <div *ngIf="showLoginModal"
+        class="fixed inset-0 z-[1001] flex items-center justify-center bg-black/10 backdrop-blur-sm p-4 animate-fade-in-up">
+        <div class="bg-base-100 relative max-w-md w-full rounded-3xl shadow-2xl overflow-hidden">
+            <button class="btn btn-circle btn-ghost absolute top-2 right-2" (click)="showLoginModal = false">✕</button>
+
+            <div class="p-8 text-center">
+                <h3 class="text-3xl font-bold mb-2">ברוכים הבאים!</h3>
+                <p class="text-opacity-70 mb-8">כדי להתחיל את תהליך הדירוג, עליך להתחבר או להירשם.</p>
+
+                <div class="flex flex-col gap-4">
+                    <a routerLink="/login" class="btn btn-primary btn-lg">התחברות</a>
+                    <a routerLink="/register" class="btn btn-outline btn-lg">הרשמה מהירה</a>
+                </div>
+
+                <div class="divider my-6">או</div>
+
+                <p class="text-sm opacity-60">התהליך לוקח פחות מ-2 דקות.</p>
+            </div>
+        </div>
+    </div>
+
+</div>

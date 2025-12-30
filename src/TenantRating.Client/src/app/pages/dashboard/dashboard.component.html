@@ -1,0 +1,135 @@
+<div class="p-6 bg-base-200 min-h-screen pt-20">
+    <div class="max-w-4xl mx-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-bold">לוח בקרה</h1>
+            <div class="badge badge-lg" [ngClass]="user()?.role === 1 ? 'badge-accent' : 'badge-secondary'">
+                {{ (myRequests.length > 0 && savedRequests.length > 0) ? 'שוכר ומשכיר' : (user()?.role === 1 ? 'בעל
+                דירה' : 'שוכר') }}
+            </div>
+        </div>
+
+        <!-- Tenant View / My Requests (Show if I have requests OR if I am explicitly a Tenant role to see the empty state) -->
+        <div *ngIf="myRequests.length > 0 || user()?.role === 0">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold">הבקשות שלי</h2>
+                <a routerLink="/new-request" class="btn btn-primary btn-sm">+ בקשה חדשה</a>
+            </div>
+
+            <div class="overflow-x-auto bg-base-100 rounded-box shadow">
+                <table class="table table-zebra w-full" dir="rtl">
+                    <thead>
+                        <tr>
+                            <th (click)="sort('id', 'my')" class="cursor-pointer hover:bg-base-200"># {{
+                                getSortIcon('id') }}</th>
+                            <th (click)="sort('createdAt', 'my')" class="cursor-pointer hover:bg-base-200">תאריך {{
+                                getSortIcon('createdAt') }}</th>
+                            <th (click)="sort('desiredRent', 'my')" class="cursor-pointer hover:bg-base-200">שכ"ד מבוקש
+                                {{ getSortIcon('desiredRent') }}</th>
+                            <th>יישוב</th>
+                            <th (click)="sort('finalScore', 'my')" class="cursor-pointer hover:bg-base-200">ציון {{
+                                getSortIcon('finalScore') }}</th>
+                            <th>סטטוס</th>
+                            <th>פעולות</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let req of myRequests">
+                            <td>{{ req.id }}</td>
+                            <td>{{ req.createdAt | date:'shortDate' }}</td>
+                            <td>{{ req.desiredRent | currency:'ILS' }}</td>
+                            <td>{{ req.cities?.join(', ') || '-' }}</td>
+                            <td>
+                                <div class="radial-progress text-primary" [style.--value]="req.finalScore"
+                                    style="--size:2rem; font-size: 0.8rem;">
+                                    {{req.finalScore}}
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge badge-success">פעיל</span>
+                            </td>
+                            <td>
+                                <button class="btn btn-xs btn-error" (click)="deleteRequest(req.id)">מחק</button>
+                            </td>
+                        </tr>
+                        <tr *ngIf="myRequests.length === 0">
+                            <td colspan="7" class="text-center py-4">לא נמצאו בקשות. צור בקשה חדשה!</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Landlord View / Hero (Show only if I am a Landlord AND I use it as such - maybe always show if role=1?) -->
+        <!-- User requested: "Personal area should show according to the matter". 
+             If I have nothing saved and nothing created, and I am a landlord, show this hero. 
+             If I have saved stuff, I see the table above. -->
+        <div *ngIf="user()?.role === 1 && savedRequests.length === 0 && myRequests.length === 0">
+            <div class="hero bg-base-100 rounded-box shadow-xl p-10">
+                <div class="hero-content text-center">
+                    <div class="max-w-md">
+                        <h1 class="text-5xl font-bold">מצא שוכרים</h1>
+                        <p class="py-6">חפש שוכרים מאומתים בעיר שלך.</p>
+                        <a routerLink="/search" class="btn btn-primary">עבור לחיפוש</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Saved Requests Section (Visible to all, ONLY if not empty) -->
+        <div class="mt-12" *ngIf="savedRequests.length > 0">
+            <h2 class="text-2xl font-bold mb-6">פניות ששמרתי</h2>
+
+            <div class="overflow-x-auto bg-base-100 rounded-box shadow">
+                <table class="table table-zebra w-full" *ngIf="savedRequests.length > 0">
+                    <thead>
+                        <tr>
+                            <th (click)="sort('id', 'saved')" class="cursor-pointer hover:bg-base-200">מזהה פניה {{
+                                getSortIcon('id') }}</th>
+                            <th>שם הדייר</th>
+                            <th (click)="sort('desiredRent', 'saved')" class="cursor-pointer hover:bg-base-200">שכ"ד
+                                מבוקש {{ getSortIcon('desiredRent') }}</th>
+                            <th>יישוב</th>
+                            <th (click)="sort('finalScore', 'saved')" class="cursor-pointer hover:bg-base-200">ציון {{
+                                getSortIcon('finalScore') }}</th>
+                            <th>צור קשר</th>
+                            <th>פעולות</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of savedRequests">
+                            <td>#{{ item.request.id }}</td>
+                            <td>{{ item.request.tenantName }}</td>
+                            <td>{{ item.request.desiredRent | currency:'ILS' }}</td>
+                            <td>{{ item.request.cities?.join(', ') || item.request.Cities?.join(', ') || '-' }}</td>
+                            <td>
+                                <div class="badge badge-lg" [class.badge-success]="item.request.finalScore >= 80"
+                                    [class.badge-warning]="item.request.finalScore >= 50 && item.request.finalScore < 80"
+                                    [class.badge-error]="item.request.finalScore < 50">
+                                    {{ item.request.finalScore }}
+                                </div>
+                            </td>
+                            <td>
+                                <a [href]="'tel:' + item.request.tenantPhone" class="btn btn-ghost btn-sm">
+                                    {{ item.request.tenantPhone }} 📞
+                                </a>
+                            </td>
+                            <td>
+                                <button class="btn btn-xs btn-error"
+                                    (click)="unsaveRequest(item.request.id)">מחק</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="text-center py-10" *ngIf="savedRequests.length === 0">
+                    <!-- Only show this empty state if we are showing the section at all? 
+                         Actually user said: "Dynamic... if user has saved requests, show them".
+                         If savedRequests is empty, we probably shouldn't show the whole section if we want to be clean, 
+                         OR we show it only if they are a Landlord who hasn't saved anything yet? 
+                         User said: "Table should appear ... only if someone actually saved". 
+                         So if length === 0, hide the WHOLE PARENT DIV. -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

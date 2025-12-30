@@ -1,0 +1,77 @@
+<div
+  class="navbar fixed top-0 w-full z-[999] px-6 h-20 transition-all duration-300 bg-base-100/80 backdrop-blur-md border-b border-base-200 shadow-sm flex flex-row items-center justify-between"
+  dir="rtl">
+
+  <!-- Right: Logo & Desktop Menu -->
+  <div class="flex items-center gap-8">
+    <a routerLink="/"
+      class="text-2xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent hover:opacity-80 transition-opacity">
+      TenantRating
+    </a>
+
+    <ul class="hidden lg:flex flex-row gap-6 p-0 m-0 list-none">
+      <li><a routerLink="/"
+          class="font-medium hover:text-primary transition-colors hover:scale-105 transform inline-block">בית</a></li>
+      <li><a (click)="showModal('about')"
+          class="font-medium hover:text-primary transition-colors hover:scale-105 transform inline-block cursor-pointer">אודות</a>
+      </li>
+      <li><a (click)="showModal('calc')"
+          class="font-medium hover:text-primary transition-colors hover:scale-105 transform inline-block cursor-pointer">מחשבון</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Left: Auth -->
+  <div class="flex items-center gap-3">
+    <ng-container *ngIf="!authService.isLoggedIn(); else loggedInParams">
+      <a routerLink="/login" class="btn btn-ghost hover:bg-base-200 font-medium">התחבר</a>
+      <a routerLink="/register"
+        class="btn btn-primary text-white shadow-lg hover:shadow-primary/50 hover:-translate-y-0.5 transition-all bg-blue-600 hover:bg-blue-700 border-none">
+        הרשמה
+      </a>
+    </ng-container>
+    <ng-template #loggedInParams>
+      <div class="flex items-center gap-4">
+        <span class="text-sm font-medium hidden sm:block">שלום, {{ authService.currentUser()?.firstName }}</span>
+        <button (click)="authService.logout()" class="btn btn-ghost text-error hover:bg-error/10 font-medium">
+          יציאה
+        </button>
+        <ng-container *ngIf="authService.currentUser()?.role === 2">
+          <a routerLink="/admin" class="btn btn-sm btn-outline">ניהול</a>
+        </ng-container>
+        <ng-container *ngIf="authService.currentUser()?.role === 0">
+          <a routerLink="/dashboard" class="btn btn-sm btn-outline">איזור אישי</a>
+        </ng-container>
+      </div>
+    </ng-template>
+  </div>
+</div>
+
+<!-- Mobile Menu (Bottom Right Float) -->
+<div class="lg:hidden fixed bottom-6 left-6 z-[1000] dropdown dropdown-top dropdown-end">
+  <div tabindex="0" role="button"
+    class="btn btn-circle btn-primary btn-lg shadow-2xl hover:scale-110 transition-transform">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+    </svg>
+  </div>
+  <ul tabindex="0"
+    class="dropdown-content z-[1] menu p-2 shadow-2xl bg-base-100/90 backdrop-blur rounded-box w-64 mb-4 border border-base-200 text-lg">
+    <li><a routerLink="/"><span class="text-xl">🏠</span> בית</a></li>
+    <li (click)="showModal('about')"><a><span class="text-xl">ℹ️</span> אודות</a></li>
+    <li (click)="showModal('calc')"><a><span class="text-xl">🧮</span> מחשבון</a></li>
+  </ul>
+</div>
+
+<!-- Modal -->
+<dialog id="info_modal" class="modal">
+  <div class="modal-box bg-base-100/95 backdrop-blur shadow-2xl border border-white/10" dir="rtl">
+    <h3 class="font-bold text-2xl text-primary mb-4" id="modal-title">מידע</h3>
+    <p class="py-4 text-lg leading-relaxed opacity-90" id="modal-content">תוכן...</p>
+    <div class="modal-action">
+      <form method="dialog">
+        <button class="btn btn-neutral">סגור</button>
+      </form>
+    </div>
+  </div>
+</dialog>

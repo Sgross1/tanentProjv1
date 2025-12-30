@@ -1,0 +1,81 @@
+<div class="p-6 bg-base-200 min-h-screen pt-20">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-3xl font-bold mb-6">מצא שוכרים אמינים</h1>
+
+        <!-- Search Filters -->
+        <div class="card bg-base-100 shadow-xl mb-8">
+            <div class="card-body">
+                <div class="flex flex-wrap gap-4 items-end" dir="rtl">
+                    <div class="form-control flex-1">
+                        <label class="label"><span class="label-text">עיר</span></label>
+                        <input type="text" [(ngModel)]="filters.city" class="input input-bordered"
+                            placeholder="לדוגמה: תל אביב">
+                    </div>
+                    <div class="form-control w-32">
+                        <label class="label"><span class="label-text">ציון מינימלי</span></label>
+                        <input type="number" [(ngModel)]="filters.minScore" class="input input-bordered"
+                            placeholder="0-100">
+                    </div>
+                    <div class="form-control w-40">
+                        <label class="label"><span class="label-text">שכר דירה מבוקש</span></label>
+                        <input type="number" [(ngModel)]="filters.targetRent" class="input input-bordered"
+                            placeholder="ש''ח">
+                    </div>
+                    <button class="btn btn-primary" (click)="search()">חפש</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div *ngFor="let req of results" class="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow">
+                <div class="card-body">
+                    <div class="flex justify-between items-start">
+                        <h2 class="card-title">ציון: {{req.finalScore}}</h2>
+                        <div class="badge badge-outline">{{req.cityName}}</div>
+                    </div>
+                    <p><strong>תקציב שכ"ד:</strong> {{req.desiredRent | currency:'ILS'}}</p>
+                    <p><strong>הכנסה מאומתת:</strong> {{req.netIncome | currency:'ILS'}}+ (נטו)</p>
+
+                    <div class="divider"></div>
+
+                    <div class="card-actions justify-end">
+                        <button class="btn btn-secondary btn-sm" (click)="saveRequest(req)">שמור / צור קשר</button>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="mt-2 text-sm text-gray-500 text-right">
+                        <p> שוכר: {{req.userName}} </p>
+                        <p> טלפון: {{req.userPhone}} </p>
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="hasSearched && results.length === 0" class="col-span-full text-center py-10">
+                <p class="text-xl text-gray-500">לא נמצאו שוכרים התואמים את החיפוש.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal Overlay -->
+    <div *ngIf="showLoginModal"
+        class="fixed inset-0 z-[1001] flex items-center justify-center bg-black/10 backdrop-blur-sm p-4 animate-fade-in-up">
+        <div class="bg-base-100 relative max-w-md w-full rounded-3xl shadow-2xl overflow-hidden">
+            <button class="btn btn-circle btn-ghost absolute top-2 right-2" (click)="showLoginModal = false">✕</button>
+
+            <div class="p-8 text-center">
+                <h3 class="text-3xl font-bold mb-2">הרשמה נדרשת</h3>
+                <p class="text-opacity-70 mb-8">כדי לשמור פניות וליצור קשר עם שוכרים, עליך להיות מחובר כבעל דירה.</p>
+
+                <div class="flex flex-col gap-4">
+                    <a routerLink="/login" class="btn btn-primary btn-lg">התחברות</a>
+                    <a routerLink="/register" class="btn btn-outline btn-lg">הרשמה מהירה</a>
+                </div>
+
+                <div class="divider my-6">או</div>
+
+                <p class="text-sm opacity-60">ההרשמה חינם ולוקחת דקה.</p>
+            </div>
+        </div>
+    </div>
+</div>

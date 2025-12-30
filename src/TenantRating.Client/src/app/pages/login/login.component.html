@@ -1,0 +1,77 @@
+<div class="min-h-screen flex bg-white" dir="rtl">
+    <!-- Image Section -->
+    <div class="hidden lg:block lg:w-1/2 relative bg-gray-100">
+        <img class="absolute inset-0 h-full w-full object-cover"
+            src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1740&q=80"
+            alt="Interior" onerror="this.style.display='none'">
+        <div class="absolute inset-0 bg-secondary/20 mix-blend-multiply"></div>
+        <div class="absolute bottom-0 right-0 p-12 text-white">
+            <h2 class="text-4xl font-bold mb-4">ניהול נכסים חכם</h2>
+            <p class="text-lg opacity-90">התחבר לחשבונך וקבל החלטות מושכלות בזמן אמת.</p>
+        </div>
+    </div>
+
+    <!-- Form Section -->
+    <div class="flex-1 flex items-center justify-center p-8 sm:p-12 lg:w-1/2">
+        <div class="w-full max-w-sm space-y-8">
+            <div class="text-center lg:text-right">
+                <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">
+                    ברוכים השבים
+                </h2>
+                <p class="mt-2 text-sm text-gray-600">
+                    עדיין אין לך חשבון?
+                    <a routerLink="/register"
+                        class="font-medium text-primary hover:text-primary-focus transition-colors">
+                        הירשם בחינם
+                    </a>
+                </p>
+            </div>
+
+            <!-- Error Alert -->
+            <div *ngIf="errorMessage"
+                class="animate-fade-in-up alert alert-error shadow-sm rounded-lg border-s-4 border-error bg-error/10 text-error-content">
+                <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <div class="flex flex-col items-start w-full">
+                    <span class="font-bold text-sm">שגיאת התחברות</span>
+                    <span class="text-xs opacity-90 block mt-1">{{errorMessage}}</span>
+                </div>
+            </div>
+
+            <form class="mt-8 space-y-6" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+                <div class="form-control">
+                    <label class="label text-sm font-medium text-gray-700">כתובת אימייל</label>
+                    <input type="email" formControlName="email"
+                        class="input input-bordered w-full focus:input-primary transition-all text-left placeholder:text-right"
+                        dir="ltr" placeholder="name@example.com" />
+                </div>
+
+                <div class="form-control">
+                    <label class="label text-sm font-medium text-gray-700">סיסמה</label>
+                    <input type="password" formControlName="password"
+                        class="input input-bordered w-full focus:input-primary transition-all text-left placeholder:text-right"
+                        dir="ltr" placeholder="******" />
+                    <label class="label">
+                        <a href="#" class="label-text-alt link link-hover text-primary">שכחת את הסיסמה?</a>
+                    </label>
+                </div>
+
+                <div class="form-control">
+                    <label class="cursor-pointer flex items-center">
+                        <input type="checkbox" class="checkbox checkbox-primary checkbox-sm mr-2" />
+                        <span class="label-text text-sm ml-2">זכור אותי</span>
+                    </label>
+                </div>
+
+                <button type="submit" [disabled]="!loginForm.valid"
+                    class="btn btn-primary btn-block text-white normal-case text-lg shadow-lg hover:shadow-primary/50 transition-all font-medium h-12 bg-blue-600 hover:bg-blue-700 border-none">
+                    התחבר
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

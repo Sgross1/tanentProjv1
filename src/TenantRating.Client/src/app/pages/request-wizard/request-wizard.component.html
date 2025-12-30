@@ -1,0 +1,182 @@
+<div class="hero min-h-screen bg-base-200 pt-20">
+    <div class="hero-content text-center">
+        <div class="max-w-2xl w-full">
+            <ul class="steps w-full mb-8" dir="rtl">
+                <li class="step" [class.step-primary]="currentStep >= 1">פרטים</li>
+                <li class="step" [class.step-primary]="currentStep >= 2">העלאה</li>
+                <li class="step" [class.step-primary]="currentStep >= 3">תוצאה</li>
+            </ul>
+
+            <!-- Step 1: Details -->
+            <div *ngIf="currentStep === 1" class="card bg-base-100 shadow-xl text-right" dir="rtl">
+                <div class="card-body">
+                    <h2 class="card-title justify-center mb-6">פרטי הבקשה</h2>
+
+                    <div class="form-control mb-4">
+                        <label class="label"><span class="label-text font-bold">שכר דירה מבוקש (ש"ח)</span></label>
+                        <input type="number" [(ngModel)]="desiredRent" class="input input-bordered w-full"
+                            placeholder="לדוגמה: 5000" />
+                    </div>
+
+                    <div class="form-control mb-4">
+                        <label class="label"><span class="label-text font-bold">ערים מבוקשות</span></label>
+                        <div class="join w-full">
+                            <input type="text" [(ngModel)]="newCityInput" list="cities"
+                                class="input input-bordered join-item w-full" placeholder="כתוב עיר והוסף..."
+                                (keydown.enter)="addCity()" />
+                            <button class="btn btn-secondary join-item" (click)="addCity()">הוסף +</button>
+                        </div>
+                        <datalist id="cities">
+                            <option *ngFor="let city of citiesList" [value]="city"></option>
+                        </datalist>
+                    </div>
+
+                    <!-- Selected Cities Chips -->
+                    <div
+                        class="flex flex-wrap gap-2 min-h-[50px] p-2 border border-base-200 rounded-lg bg-base-50/50 mb-4">
+                        <div *ngFor="let city of selectedCities; let i = index" class="badge badge-primary gap-2 p-3">
+                            {{city}}
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                class="inline-block w-4 h-4 stroke-current cursor-pointer hover:text-white"
+                                (click)="removeCity(i)">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </div>
+                        <span *ngIf="selectedCities.length === 0" class="text-sm opacity-50 self-center mr-2">לא נבחרו
+                            ערים עדיין</span>
+                    </div>
+
+                    <div class="card-actions justify-end mt-4">
+                        <button class="btn btn-primary btn-wide" (click)="currentStep = 2" [disabled]="!isStep1Valid">
+                            המשך לשלב הבא
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="w-6 h-6">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Upload -->
+            <div *ngIf="currentStep === 2 && !isLoading && !scoreResult" class="card bg-base-100 shadow-xl">
+                <div class="card-body">
+                    <h2 class="card-title justify-center mb-4">העלאת תלושי שכר</h2>
+                    <div class="alert alert-info shadow-sm text-sm mb-6 text-right" dir="rtl">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            class="stroke-current shrink-0 w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>אנא העלה את 3 תלושי השכר האחרונים שלך (תמונה או PDF). המערכת המאובטחת תנתח אותם ותמחק אותם
+                            מיד.</span>
+                    </div>
+
+                    <div class="flex items-center justify-center w-full">
+                        <label for="dropzone-file"
+                            class="flex flex-col items-center justify-center w-full h-48 border-2 border-primary border-dashed rounded-lg cursor-pointer bg-base-50 hover:bg-base-200 transition-colors">
+                            <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                                <svg class="w-8 h-8 mb-4 text-primary" aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2" />
+                                </svg>
+                                <p class="mb-2 text-sm text-gray-500"><span class="font-semibold">לחץ כאן להעלאה</span>
+                                    או גרור קבצים</p>
+                                <p class="text-xs text-gray-500">SVG, PNG, JPG or PDF</p>
+                            </div>
+                            <input id="dropzone-file" type="file" class="hidden" multiple
+                                (change)="onFileSelected($event)" accept="image/*,.pdf" />
+                        </label>
+                    </div>
+
+                    <div class="mt-4 flex flex-wrap gap-2 justify-center">
+                        <div *ngFor="let file of files; let i = index"
+                            class="badge badge-lg badge-outline gap-2 m-1 p-4">
+                            📄 {{file.name}}
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                class="inline-block w-4 h-4 stroke-current cursor-pointer hover:text-error"
+                                (click)="removeFile(i)">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="card-actions justify-between mt-8 flex-row-reverse">
+                        <button class="btn btn-primary btn-wide" (click)="submitAnalysis()"
+                            [disabled]="files.length === 0">
+                            נתח וחשב ציון
+                            <span *ngIf="files.length > 0">({{files.length}} קבצים)</span>
+                        </button>
+                        <button class="btn btn-ghost" (click)="currentStep = 1">חזור לעריכה</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading -->
+            <div *ngIf="isLoading" class="card bg-base-100 shadow-xl">
+                <div class="card-body items-center p-12">
+                    <span class="loading loading-infinity loading-lg text-primary scale-150 mb-4"></span>
+                    <h3 class="text-2xl font-bold animate-pulse">מנתח נתונים...</h3>
+                    <p class="text-lg opacity-70">אנחנו בודקים את היציבות הפיננסית שלך.</p>
+                </div>
+            </div>
+
+            <!-- Step 3: Result -->
+            <div *ngIf="scoreResult" class="card bg-base-100 shadow-xl border-t-8"
+                [ngClass]="scoreResult.rentability === 'High' ? 'border-success' : (scoreResult.rentability === 'Medium' ? 'border-warning' : 'border-error')">
+                <div class="card-body">
+                    <h2 class="card-title text-3xl justify-center mb-4">סיכון: <span
+                            [class.text-success]="scoreResult.rentability === 'High'">{{scoreResult.rentability ===
+                            'High' ? 'נמוך (מצוין)' : (scoreResult.rentability === 'Medium' ? 'בינוני' :
+                            'גבוה')}}</span></h2>
+
+                    <div class="stats shadow stats-vertical lg:stats-horizontal w-full">
+                        <div class="stat place-items-center">
+                            <div class="stat-title">ציון סופי</div>
+                            <div class="stat-value text-primary">{{scoreResult.finalScore}}</div>
+                            <div class="stat-desc">מתוך 100</div>
+                        </div>
+                        <div class="stat place-items-center">
+                            <div class="stat-title">שכ"ד מקסימלי מומלץ</div>
+                            <div class="stat-value text-secondary">{{scoreResult.maxRent | currency:'ILS' }}</div>
+                        </div>
+                    </div>
+
+                    <div class="collapse collapse-arrow bg-base-200 mt-6 text-right" dir="rtl">
+                        <input type="checkbox" />
+                        <div class="collapse-title text-xl font-medium">
+                            פרטים נוספים
+                        </div>
+                        <div class="collapse-content">
+                            <p><strong>הכנסה נטו:</strong> {{scoreResult.netIncome | currency:'ILS'}}</p>
+                            <p><strong>הכנסה פנויה:</strong> {{scoreResult.disposableIncome | currency:'ILS'}}</p>
+                            <p><strong>רכיבי בונוס:</strong> פנסיה, ותק</p>
+                        </div>
+                    </div>
+
+                    <div class="card-actions justify-center mt-8">
+                        <button class="btn btn-primary btn-lg w-full md:w-auto" routerLink="/dashboard">שמור ועבור ללוח
+                            הבקרה</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error -->
+            <div *ngIf="errorMsg" class="alert alert-error mt-4 shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>{{errorMsg}}</span>
+                <button class="btn btn-sm btn-ghost" (click)="errorMsg = ''">סגור</button>
+            </div>
+
+        </div>
+    </div>
+</div>
